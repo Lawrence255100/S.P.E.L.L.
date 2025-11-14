@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>HTML pen</title>
+    
+
+  </head>
+    
+  <body>
+  <!-- do not change the markup -->
+<a href="#">
+  Checkout
+</a>
+
+<!-- 
+1. make look like a button
+2. change text color red on hover
+
+Cannot change html, only css.
+Look closely at
+-->  
+
+<div></div>
+<div></div>
+<div></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phonics & Spelling — Teacher Managed App</title>
+  <style>
+    :root{
+      --bg1: #ffecd2;
+      --bg2: #fcb69f;
+      --accent: #ff6b6b;
+      --card: #ffffff;
+      --muted: #666;
+      --success: #2e8b57;
+      --danger: #d33;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 20px;
+      gap:12px;
+    }
+    header h1{margin:0;font-size:18px;color:#fff}
+    nav button {
+      background:transparent;border:1px solid rgba(255,255,255,0.25);
+      color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;
+    }
+    .container{
+      max-width:1100px;margin:18px auto;padding:12px;
+    }
+    .card{
+      background:var(--card);border-radius:16px;padding:18px;margin-bottom:18px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    }
+    .grid{
+      display:grid;gap:12px;
+    }
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input[type="text"], input[type="url"], textarea, select{
+      padding:10px;border-radius:10px;border:1px solid #e6e6e6;width:100%;
+      font-size:15px;
+    }
+    textarea{min-height:76px;resize:vertical}
+    button.primary{
+      background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;
+    }
+    button.ghost{background:transparent;border:1px solid #eee;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .small{font-size:13px;padding:6px 8px}
+    .word-card{display:flex;gap:12px;align-items:center}
+    .word-img{width:92px;height:72px;border-radius:10px;object-fit:cover;background:#f2f2f2;border:1px solid #eee}
+    .meta{flex:1}
+    .word-title{font-weight:700;margin:0 0 6px 0}
+    .muted{color:var(--muted);font-size:13px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .center{text-align:center}
+    .big-btn{display:inline-block;padding:12px 20px;border-radius:12px;border:none;background:#3b82f6;color:#fff;font-weight:800;cursor:pointer}
+    .quiz-area img{max-width:260px;width:100%;height:auto;border-radius:12px;object-fit:cover;border:1px solid #eee}
+    .status{margin-top:8px;font-weight:700}
+    .hint{font-size:14px;color:var(--muted)}
+    .badge{display:inline-block;padding:6px 8px;border-radius:999px;background:#f1f5f9;font-weight:700}
+    .footer-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .danger{color:var(--danger);font-weight:700}
+    .success{color:var(--success);font-weight:700}
+    .hidden{display:none}
+    /* Responsive */
+    @media (max-width:880px){
+      .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .grid.cols-3{grid-template-columns:repeat(1,1fr)}
+      header{flex-direction:column;align-items:flex-start;gap:10px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Phonics & Spelling — Teacher Managed</h1>
+    <nav>
+      <button id="nav-home">Home</button>
+      <button id="nav-manage">Manage Words</button>
+      <button id="nav-phonics">Phonics Lessons</button>
+      <button id="nav-quiz">Quiz</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="screen-home" class="card">
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1">
+          <h2 style="margin:0 0 6px 0">Welcome, Teacher!</h2>
+          <p class="muted" style="margin:0 0 12px 0">
+            Use <b>Manage Words</b> to add words and pictures. Configure letter notes in <b>Phonics Lessons</b>.
+            When ready, open <b>Quiz</b> to let students practice spelling with picture & audio clues.
+          </p>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="big-btn" id="start-quiz-btn">Start Quiz</button>
+            <button class="ghost small" id="go-manage">Add Words</button>
+            <button class="ghost small" id="go-phonics">Phonics Editor</button>
+          </div>
+        </div>
+
+        <div style="width:260px">
+          <div style="background:#fff;padding:12px;border-radius:12px;text-align:left">
+            <h3 style="margin:0 0 6px 0">Quick Stats</h3>
+            <div id="stat-words" class="muted">Words saved: 0</div>
+            <div id="stat-phonics" class="muted">Phonics notes: 0</div>
+            <div style="height:12px"></div>
+            <div class="footer-actions">
+              <button class="ghost small" id="exportData">Export JSON</button>
+              <button class="ghost small" id="importData">Import JSON</button>
+              <input id="importFile" type="file" accept="application/json" class="hidden">
+              <button class="ghost small" id="resetData">Reset All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGE WORDS -->
+    <section id="screen-manage" class="card hidden">
+      <h2 style="margin-top:0">Manage Words (Teacher)</h2>
+      <p class="muted">Add words that students will spell. You may upload an image or paste an image URL. Saved words remain on this device (localStorage).</p>
+
+      <div class="grid cols-3">
+        <div class="card" style="padding:14px">
+          <h3 style="margin-top:0">Add / Edit Word</h3>
+
+          <div class="form-row">
+            <div style="flex:1">
+              <label>Word (text)</label>
+              <input id="wordText" type="text" placeholder="e.g., cat">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div style="flex:1">
+              <label>Hint / Description (optional)</label>
+              <input id="wordDesc" type="text" placeholder="e.g., a small furry animal">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div style="flex:1">
+              <label>Image URL (optional)</label>
+              <input id="wordImageUrl" type="url" placeholder="https://... or leave blank to upload">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div style="flex:1">
+              <label>Or Upload Image (jpg/png)</label>
+              <input id="wordImageFile" type="file" accept="image/*">
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="primary" id="saveWord">Save Word</button>
+            <button class="ghost" id="clearForm">Clear</button>
+            <div id="imgPreviewContainer" style="margin-left:auto"></div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="muted small">Tip: use clear, centered pictures for best student experience.</div>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <h3 style="margin-top:0">Words List</h3>
+          <div id="wordsList" style="max-height:460px;overflow:auto"></div>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <h3 style="margin-top:0">Preview / Play</h3>
+          <div id="previewArea" class="center">
+            <img id="previewImg" src="" alt="" class="word-img" style="display:block;margin:0 auto 8px">
+            <div id="previewWord" class="word-title"></div>
+            <div class="muted" id="previewHint"></div>
+            <div style="height:8px"></div>
+            <button class="ghost small" id="playPreview">🔊 Play Pronunciation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHONICS Lessons -->
+    <section id="screen-phonics" class="card hidden">
+      <h2 style="margin-top:0">Phonics Lessons — Letter Notes</h2>
+      <p class="muted">Add teacher notes or instructions for each letter or letter combination (e.g., <em>ch</em>, <em>sh</em>).</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px" class="card">
+          <h3 style="margin-top:0">Add / Edit Note</h3>
+          <div class="form-row">
+            <div style="flex:1">
+              <label>Letter or Pattern (e.g., a, c, ch)</label>
+              <input id="phonicsKey" type="text" placeholder="e.g., c or ch">
+            </div>
+          </div>
+          <div class="form-row">
+            <div style="flex:1">
+              <label>Note / Instruction</label>
+              <textarea id="phonicsNote" placeholder="e.g., C makes /k/ sound as in 'cat'"></textarea>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="primary" id="savePhonics">Save Note</button>
+            <button class="ghost" id="clearPhonics">Clear</button>
+          </div>
+        </div>
+
+        <div style="flex:2;min-width:320px" class="card">
+          <h3 style="margin-top:0">Saved Phonics Notes</h3>
+          <div id="phonicsList" style="max-height:300px;overflow:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="card hidden">
+      <h2 style="margin-top:0">Spelling Quiz</h2>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px" class="card">
+          <h3 style="margin:0 0 8px 0">Quiz Settings</h3>
+
+          <div class="form-row">
+            <label style="width:100%">Choose words source</label>
+            <select id="quizModeSelect">
+              <option value="all">All words</option>
+              <option value="random5">Random 5 words</option>
+              <option value="custom">Custom (select below)</option>
+            </select>
+          </div>
+
+          <div id="customSelection" class="hidden">
+            <label style="width:100%;margin-top:8px">Select words for quiz</label>
+            <div id="quizWordCheckboxes" style="max-height:160px;overflow:auto;border:1px dashed #eee;padding:8px;border-radius:8px"></div>
+          </div>
+
+          <div class="form-row">
+            <label>Play sound automatically?</label>
+            <select id="autoPlaySelect">
+              <option value="yes">Yes — play when new question loads</option>
+              <option value="no">No — student taps play</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>Pronunciation voice / language</label>
+            <select id="voiceSelect"></select>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="primary" id="startQuiz">Start Quiz</button>
+            <button class="ghost" id="stopQuiz">Stop</button>
+            <button class="ghost" id="nextQuestion">Next</button>
+          </div>
+        </div>
+
+        <div style="flex:2;min-width:320px" class="card quiz-area">
+          <div id="quizContent" class="center">
+            <div id="quizImageWrap" style="margin-bottom:8px">
+              <img id="quizImage" src="" alt="" class="word-img" style="display:block;margin:0 auto 8px">
+            </div>
+            <div id="quizHint" class="hint">Listen to the word and type the correct spelling</div>
+            <div style="height:10px"></div>
+            <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap">
+              <button class="ghost small" id="playWordBtn">🔊 Play</button>
+              <input id="answerInput" type="text" placeholder="Type spelling here" style="padding:10px;border-radius:10px;border:1px solid #eee;width:50%;font-size:16px">
+              <button class="primary small" id="checkAnswerBtn">Check</button>
+            </div>
+
+            <div class="status" id="quizStatus" style="margin-top:12px"></div>
+
+            <div style="margin-top:8px">
+              <div class="muted">Score: <span id="scoreVal">0</span> / <span id="totalVal">0</span></div>
+              <div class="muted">Streak: <span id="streakVal">0</span></div>
+            </div>
+
+            <div style="height:8px"></div>
+            <div id="correctAnswerReveal" class="muted"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /***********************
+     * Utility / Storage
+     ***********************/
+    const LS_KEYS = {WORDS: 'ps_words_v1', PHONICS: 'ps_phonics_v1'};
+    function loadWords(){ try { return JSON.parse(localStorage.getItem(LS_KEYS.WORDS) || '[]') } catch(e){ return [] } }
+    function saveWords(words){ localStorage.setItem(LS_KEYS.WORDS, JSON.stringify(words)) }
+    function loadPhonics(){ try { return JSON.parse(localStorage.getItem(LS_KEYS.PHONICS) || '{}') } catch(e){ return {} } }
+    function savePhonics(obj){ localStorage.setItem(LS_KEYS.PHONICS, JSON.stringify(obj)) }
+
+    // initial data
+    let words = loadWords();
+    let phonics = loadPhonics();
+
+    /***********************
+     * Navigation & UI Init
+     ***********************/
+    const screens = {
+      home: document.getElementById('screen-home'),
+      manage: document.getElementById('screen-manage'),
+      phonics: document.getElementById('screen-phonics'),
+      quiz: document.getElementById('screen-quiz'),
+    };
+    function showScreen(key){
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      if(screens[key]) screens[key].classList.remove('hidden');
+      updateStats();
+      if(key === 'manage') renderWordsList();
+      if(key === 'phonics') renderPhonicsList();
+      if(key === 'quiz') renderQuizWordCheckboxes();
+    }
+
+    document.getElementById('nav-home').addEventListener('click', ()=>showScreen('home'));
+    document.getElementById('nav-manage').addEventListener('click', ()=>showScreen('manage'));
+    document.getElementById('nav-phonics').addEventListener('click', ()=>showScreen('phonics'));
+    document.getElementById('nav-quiz').addEventListener('click', ()=>showScreen('quiz'));
+
+    document.getElementById('start-quiz-btn').addEventListener('click', ()=>showScreen('quiz'));
+    document.getElementById('go-manage').addEventListener('click', ()=>showScreen('manage'));
+    document.getElementById('go-phonics').addEventListener('click', ()=>showScreen('phonics'));
+
+    /***********************
+     * Manage Words
+     ***********************/
+    const wordText = document.getElementById('wordText');
+    const wordDesc = document.getElementById('wordDesc');
+    const wordImageUrl = document.getElementById('wordImageUrl');
+    const wordImageFile = document.getElementById('wordImageFile');
+    const imgPreviewContainer = document.getElementById('imgPreviewContainer');
+    const previewImg = document.getElementById('previewImg');
+    const previewWord = document.getElementById('previewWord');
+    const previewHint = document.getElementById('previewHint');
+
+    let editingId = null;
+
+    function dataURLFromFile(file){
+      return new Promise((res, rej) => {
+        const reader = new FileReader();
+        reader.onload = ()=>res(reader.result);
+        reader.onerror = rej;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    wordImageFile.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      try{
+        const dataUrl = await dataURLFromFile(file);
+        imgPreviewContainer.innerHTML = `<img src="${dataUrl}" style="width:64px;height:48px;border-radius:8px;object-fit:cover">`;
+        wordImageUrl.value = ''; // prefer uploaded
+        imgPreviewContainer.dataset.img = dataUrl;
+      }catch(err){ console.error(err) }
+    });
+
+    document.getElementById('clearForm').addEventListener('click', ()=>{
+      editingId = null;
+      wordText.value = wordDesc.value = wordImageUrl.value = '';
+      wordImageFile.value = '';
+      imgPreviewContainer.innerHTML = '';
+      imgPreviewContainer.dataset.img = '';
+      previewImg.style.display = 'none';
+      previewWord.textContent = '';
+      previewHint.textContent = '';
+    });
+
+    document.getElementById('saveWord').addEventListener('click', async ()=>{
+      const text = (wordText.value||'').trim().toLowerCase();
+      if(!text){ alert('Please enter the word text.'); return; }
+      let img = wordImageUrl.value.trim();
+      if(!img && imgPreviewContainer.dataset.img) img = imgPreviewContainer.dataset.img; // use dataURL if uploaded
+      if(!img){
+        // fallback placeholder image (SVG with text)
+        img = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='#fde68a'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='#553c9a'>${text}</text></svg>`)}`;
+      }
+
+      const hint = (wordDesc.value||'').trim();
+
+      if(editingId){
+        const idx = words.findIndex(w => w.id === editingId);
+        if(idx>=0){
+          words[idx] = {...words[idx], word: text, hint, img};
+        }
+      } else {
+        const id = 'w_' + Date.now() + '_' + Math.floor(Math.random()*9999);
+        words.push({id, word:text, hint, img});
+      }
+      saveWords(words);
+      renderWordsList();
+      document.getElementById('clearForm').click();
+      updateStats();
+    });
+
+    function renderWordsList(){
+      const container = document.getElementById('wordsList');
+      if(words.length===0){
+        container.innerHTML = '<div class="muted">No words yet. Add words in the left form.</div>';
+        return;
+      }
+      container.innerHTML = '';
+      words.forEach(w=>{
+        const div = document.createElement('div');
+        div.className = 'word-card';
+        div.style.padding = '8px 0;border-bottom:1px solid #f2f2f2';
+        div.innerHTML = `
+          <img src="${w.img}" class="word-img" alt="${escapeHtml(w.word)}">
+          <div class="meta">
+            <div class="word-title">${escapeHtml(w.word)}</div>
+            <div class="muted">${escapeHtml(w.hint || '')}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="small ghost" data-act="preview" data-id="${w.id}">Preview</button>
+            <button class="small ghost" data-act="edit" data-id="${w.id}">Edit</button>
+            <button class="small" data-act="del" data-id="${w.id}" style="background:#ffecec;color:#d33;border:none;border-radius:8px">Delete</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll('button').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const act = btn.dataset.act;
+          const id = btn.dataset.id;
+          const target = words.find(x=>x.id===id);
+          if(act==='preview' && target){
+            previewImg.src = target.img;
+            previewImg.style.display = 'block';
+            previewWord.textContent = target.word;
+            previewHint.textContent = target.hint || '';
+          } else if(act==='edit' && target){
+            editingId = id;
+            wordText.value = target.word;
+            wordDesc.value = target.hint || '';
+            wordImageUrl.value = '';
+            wordImageFile.value = '';
+            imgPreviewContainer.innerHTML = `<img src="${target.img}" style="width:64px;height:48px;border-radius:8px;object-fit:cover">`;
+            imgPreviewContainer.dataset.img = target.img;
+          } else if(act==='del'){
+            if(confirm('Delete this word?')) {
+              words = words.filter(x=>x.id!==id);
+              saveWords(words);
+              renderWordsList();
+              updateStats();
+            }
+          }
+        });
+      });
+    }
+
+    document.getElementById('playPreview').addEventListener('click', ()=>{
+      const word = previewWord.textContent.trim();
+      if(!word) return alert('Select a word to preview first');
+      speakText(word);
+    });
+
+    /***********************
+     * Phonics Notes
+     ***********************/
+    const phonicsKey = document.getElementById('phonicsKey');
+    const phonicsNote = document.getElementById('phonicsNote');
+
+    document.getElementById('savePhonics').addEventListener('click', ()=>{
+      const key = (phonicsKey.value||'').trim().toLowerCase();
+      const note = (phonicsNote.value||'').trim();
+      if(!key){ alert('Please enter a letter or pattern (e.g., c or ch).'); return; }
+      phonics[key] = note;
+      savePhonics(phonics);
+      phonicsKey.value = phonicsNote.value = '';
+      renderPhonicsList();
+      updateStats();
+    });
+
+    document.getElementById('clearPhonics').addEventListener('click', ()=>{ phonicsKey.value = phonicsNote.value = ''; });
+
+    function renderPhonicsList(){
+      const container = document.getElementById('phonicsList');
+      const keys = Object.keys(phonics).sort();
+      if(keys.length===0){
+        container.innerHTML = '<div class="muted">No phonics notes yet.</div>';
+        return;
+      }
+      container.innerHTML = '';
+      keys.forEach(k=>{
+        const el = document.createElement('div');
+        el.style.borderBottom = '1px solid #f2f2f2';
+        el.style.padding = '8px 0';
+        el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>${escapeHtml(k)}</strong> <div class="muted">${escapeHtml(phonics[k] || '')}</div></div>
+          <div style="display:flex;gap:6px">
+            <button class="small ghost" data-k="${k}" data-act="use">Use Example</button>
+            <button class="small" data-k="${k}" data-act="del" style="background:#ffecec;color:#d33;border:none;border-radius:8px">Delete</button>
+          </div>
+        </div>`;
+        container.appendChild(el);
+      });
+      container.querySelectorAll('button').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          const k = b.dataset.k; const act = b.dataset.act;
+          if(act==='del'){ delete phonics[k]; savePhonics(phonics); renderPhonicsList(); updateStats(); }
+          if(act==='use'){
+            // find first word containing key for example
+            const example = words.find(w => w.word.includes(k));
+            if(example){
+              alert(`Example for "${k}": ${example.word}\nHint: ${example.hint || '(no hint)'}`);
+            } else {
+              alert(`No saved word contains "${k}". Consider adding an example word (e.g., "${k}at").`);
+            }
+          }
+        });
+      });
+    }
+
+    /***********************
+     * Quiz Logic
+     ***********************/
+    let quizPool = [];
+    let quizIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let currentWord = null;
+    let voices = [];
+
+    const quizModeSelect = document.getElementById('quizModeSelect');
+    const customSelection = document.getElementById('customSelection');
+    const quizWordCheckboxes = document.getElementById('quizWordCheckboxes');
+    const autoPlaySelect = document.getElementById('autoPlaySelect');
+    const voiceSelect = document.getElementById('voiceSelect');
+
+    quizModeSelect.addEventListener('change', ()=>{
+      customSelection.classList.toggle('hidden', quizModeSelect.value !== 'custom');
+    });
+
+    function renderQuizWordCheckboxes(){
+      quizWordCheckboxes.innerHTML = '';
+      if(words.length===0){
+        quizWordCheckboxes.innerHTML = '<div class="muted">No words available. Add words in Manage Words.</div>';
+        return;
+      }
+      words.forEach(w=>{
+        const id = w.id;
+        const cb = document.createElement('div');
+        cb.style.display='flex';cb.style.alignItems='center';cb.style.gap='8px';cb.style.marginBottom='6px';
+        cb.innerHTML = `<input type="checkbox" data-id="${id}" id="cb_${id}" checked><label for="cb_${id}" style="margin:0">${escapeHtml(w.word)}</label>`;
+        quizWordCheckboxes.appendChild(cb);
+      });
+    }
+
+    async function prepareVoices(){
+      voices = speechSynthesis.getVoices() || [];
+      voiceSelect.innerHTML = '';
+      const preferred = voices.find(v => v.lang && v.lang.startsWith('en')) || voices[0];
+      voices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+      if(preferred){
+        const idx = voices.indexOf(preferred);
+        if(idx>=0) voiceSelect.value = idx;
+      }
+    }
+    // load voices (some browsers load async)
+    window.speechSynthesis.onvoiceschanged = prepareVoices;
+    prepareVoices();
+
+    function gatherQuizPool(){
+      const mode = quizModeSelect.value;
+      if(mode === 'all'){
+        quizPool = [...words];
+      } else if(mode === 'random5'){
+        quizPool = shuffleArray([...words]).slice(0,5);
+      } else if(mode === 'custom'){
+        const checked = Array.from(quizWordCheckboxes.querySelectorAll('input[type=checkbox]:checked')).map(i => i.dataset.id);
+        quizPool = words.filter(w => checked.includes(w.id));
+      } else {
+        quizPool = [...words];
+      }
+      // fallback
+      if(quizPool.length === 0) quizPool = [...words];
+      // shuffle for randomness
+      quizPool = shuffleArray(quizPool);
+    }
+
+    function startQuiz(){
+      if(words.length===0){ alert('No words available. Add words first.'); return; }
+      gatherQuizPool();
+      score = 0; streak = 0; quizIndex = 0;
+      document.getElementById('scoreVal').textContent = score;
+      document.getElementById('totalVal').textContent = quizPool.length;
+      document.getElementById('streakVal').textContent = streak;
+      loadQuestion();
+    }
+
+    function stopQuiz(){
+      quizPool = []; quizIndex = 0; currentWord = null;
+      document.getElementById('quizImage').src = '';
+      document.getElementById('quizHint').textContent = 'Quiz stopped.';
+      document.getElementById('quizStatus').textContent = '';
+    }
+
+    function loadQuestion(){
+      if(!quizPool || quizPool.length === 0){ return; }
+      if(quizIndex >= quizPool.length){
+        // finished
+        document.getElementById('quizStatus').innerHTML = `🎉 Quiz finished! Final score: <strong>${score}</strong> / ${quizPool.length}`;
+        currentWord = null;
+        return;
+      }
+      currentWord = quizPool[quizIndex];
+      document.getElementById('quizImage').src = currentWord.img;
+      document.getElementById('answerInput').value = '';
+      document.getElementById('quizStatus').textContent = `Question ${quizIndex+1} of ${quizPool.length}`;
+      document.getElementById('correctAnswerReveal').textContent = '';
+      // show some phonics hint if exists
+      const hint = getFirstRelevantPhonics(currentWord.word);
+      document.getElementById('quizHint').textContent = hint ? `Hint: ${hint}` : 'Listen to the word and type the correct spelling';
+      // autoplay?
+      if(autoPlaySelect.value === 'yes') {
+        setTimeout(()=>playCurrentWord(), 420);
+      }
+    }
+
+    function checkAnswer(){
+      const ans = (document.getElementById('answerInput').value || '').trim().toLowerCase();
+      if(!currentWord){ alert('No active question. Start the quiz.'); return; }
+      const status = document.getElementById('quizStatus');
+      if(ans === currentWord.word.toLowerCase()){
+        // correct
+        score += 1;
+        streak += 1;
+        status.innerHTML = `<span class="success">✅ Correct!</span>`;
+      } else {
+        streak = 0;
+        status.innerHTML = `<span class="danger">❌ Incorrect</span>`;
+        document.getElementById('correctAnswerReveal').textContent = `Correct: ${currentWord.word}`;
+      }
+      document.getElementById('scoreVal').textContent = score;
+      document.getElementById('streakVal').textContent = streak;
+      quizIndex++;
+      // auto-move to next after short delay
+      setTimeout(()=>{ if(quizIndex < quizPool.length) loadQuestion(); else loadQuestion(); }, 800);
+    }
+
+    document.getElementById('startQuiz').addEventListener('click', startQuiz);
+    document.getElementById('stopQuiz').addEventListener('click', stopQuiz);
+    document.getElementById('nextQuestion').addEventListener('click', ()=>{
+      quizIndex = Math.min(quizIndex+1, (quizPool||[]).length);
+      loadQuestion();
+    });
+    document.getElementById('playWordBtn').addEventListener('click', playCurrentWord);
+    document.getElementById('checkAnswerBtn').addEventListener('click', checkAnswer);
+
+    function playCurrentWord(){
+      if(!currentWord){ alert('No word loaded. Start the quiz first.'); return; }
+      speakText(currentWord.word);
+    }
+
+    function getFirstRelevantPhonics(word){
+      // return the first phonics note for a pattern found in the word
+      const keys = Object.keys(phonics).sort((a,b)=>b.length-a.length); // longer patterns first
+      for(const k of keys){
+        if(k && word.toLowerCase().includes(k)) return `${k}: ${phonics[k]}`;
+      }
+      return '';
+    }
+
+    /***********************
+     * Misc Helpers
+     ***********************/
+    function updateStats(){
+      document.getElementById('stat-words').textContent = 'Words saved: ' + words.length;
+      document.getElementById('stat-phonics').textContent = 'Phonics notes: ' + Object.keys(phonics).length;
+    }
+
+    function speakText(text){
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        const vi = voiceSelect.value;
+        if(voices && voices.length>0 && !isNaN(vi) && voices[vi]) utter.voice = voices[vi];
+        utter.lang = utter.voice?.lang || 'en-US';
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utter);
+      } catch(e){ console.warn('TTS error', e); }
+    }
+
+    function shuffleArray(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a; }
+    function escapeHtml(s){ if(!s && s!==0) return ''; return String(s).replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+    /***********************
+     * Export / Import / Reset
+     ***********************/
+    document.getElementById('exportData').addEventListener('click', ()=>{
+      const payload = {words, phonics, exportedAt: new Date().toISOString()};
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'phonics-spelling-export.json'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importData').addEventListener('click', ()=> document.getElementById('importFile').click());
+    document.getElementById('importFile').addEventListener('change', (e)=>{
+      const file = e.target.files[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ()=> {
+        try {
+          const imported = JSON.parse(reader.result);
+          if(imported.words) words = imported.words;
+          if(imported.phonics) phonics = imported.phonics;
+          saveWords(words); savePhonics(phonics);
+          renderWordsList(); renderPhonicsList(); updateStats();
+          alert('Import successful.');
+        } catch(err){ alert('Invalid JSON file'); }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('resetData').addEventListener('click', ()=>{
+      if(confirm('Reset all saved words and phonics notes? This cannot be undone.')){
+        words = []; phonics = {};
+        saveWords(words); savePhonics(phonics);
+        renderWordsList(); renderPhonicsList(); updateStats();
+      }
+    });
+
+    /***********************
+     * Init load
+     ***********************/
+    renderWordsList();
+    renderPhonicsList();
+    renderQuizWordCheckboxes();
+    updateStats();
+
+    // small UX: check Enter key in answer input
+    document.getElementById('answerInput').addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){ e.preventDefault(); checkAnswer(); }
+    });
+
+    // On first open, if no words exist, populate a few sample words to demonstrate (optional)
+    if(words.length === 0){
+      const sample = [
+        {id:'w_demo_cat', word:'cat', hint:'a small pet', img:`data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='#ffd6a5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='44' fill='#6b21a8'>cat</text></svg>`)}`},
+        {id:'w_demo_dog', word:'dog', hint:'man\'s friend', img:`data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='#c7f9cc'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='44' fill='#034f84'>dog</text></svg>`)}`},
+        {id:'w_demo_sun', word:'sun', hint:'shines bright', img:`data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='#fff1b6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='44' fill='#ff6b6b'>sun</text></svg>`)}`},
+      ];
+      // only add sample when user explicitly hasn't added words
+      words = sample;
+      saveWords(words);
+      renderWordsList();
+      updateStats();
+    }
+
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
